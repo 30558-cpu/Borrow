@@ -26,6 +26,11 @@
       box-sizing: border-box;
     }
 
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
     body {
       margin: 0;
       padding: 16px;
@@ -37,6 +42,7 @@
     }
 
     .container {
+      width: 100%;
       max-width: 1024px;
       margin: 0 auto;
     }
@@ -63,13 +69,14 @@
       flex-wrap: wrap;
     }
 
-    /* [ADDED] สไตล์เมนูแท็บ */
+    /* สไตล์เมนูแท็บ */
     .tab-nav {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 14px;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 8px;
+      padding-bottom: 10px;
     }
 
     .tab-btn {
@@ -77,11 +84,15 @@
       border: 1px solid var(--border);
       background-color: var(--surface);
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 600;
-      padding: 8px 16px;
+      min-height: 44px;
+      padding: 10px 18px;
       border-radius: 8px;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       transition: all 0.15s ease;
     }
 
@@ -109,11 +120,15 @@
       border: 1px solid var(--primary);
       background-color: var(--primary);
       color: #ffffff;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 600;
-      padding: 8px 14px;
+      min-height: 44px;
+      padding: 10px 16px;
       border-radius: 8px;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       transition: background-color 0.15s ease, opacity 0.15s ease;
     }
 
@@ -137,9 +152,10 @@
     }
 
     .btn-sm {
-      padding: 5px 9px;
-      font-size: 0.78rem;
-      border-radius: 6px;
+      min-height: 44px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      border-radius: 8px;
     }
 
     .btn-status {
@@ -183,7 +199,7 @@
       align-items: start;
     }
 
-    /* [ADDED] สไตล์ฟอร์มค้นหาในแท็บที่ 2 */
+    /* สไตล์ฟอร์มค้นหาในแท็บที่ 2 */
     .search-form {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -221,10 +237,11 @@
 
     .field-input {
       width: 100%;
-      padding: 8px 10px;
+      min-height: 44px;
+      padding: 8px 12px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       font-family: inherit;
       color: var(--text);
       background-color: #ffffff;
@@ -246,8 +263,9 @@
     }
 
     .submit-wrap {
-      padding-top: 22px;
+      padding-top: 23px;
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
       align-items: center;
     }
@@ -280,9 +298,12 @@
       background: transparent;
       border: 1px solid var(--danger-border);
       color: var(--danger-text);
-      border-radius: 6px;
-      padding: 2px 8px;
-      font-size: 0.8rem;
+      border-radius: 8px;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
       cursor: pointer;
     }
 
@@ -312,7 +333,7 @@
       padding: 10px 8px;
       border-bottom: 1px solid var(--border);
       text-align: left;
-      vertical-align: top;
+      vertical-align: middle;
       font-size: 0.86rem;
       overflow-wrap: anywhere;
       word-break: break-word;
@@ -335,14 +356,14 @@
       background-color: #f8fafc;
     }
 
-    .col-id { width: 8%; }
-    .col-item { width: 20%; }
-    .col-borrower { width: 18%; }
-    .col-status { width: 13%; }
-    .col-created { width: 19%; }
-    .col-actions { width: 22%; }
+    .col-id { width: 7%; }
+    .col-item { width: 19%; }
+    .col-borrower { width: 17%; }
+    .col-status { width: 12%; }
+    .col-created { width: 17%; }
+    .col-actions { width: 28%; }
 
-    /* [ADDED] สัดส่วนคอลัมน์สำหรับตารางผลลัพธ์การค้นหา */
+    /* สัดส่วนคอลัมน์สำหรับตารางผลลัพธ์การค้นหา */
     .s-col-id { width: 10%; }
     .s-col-item { width: 28%; }
     .s-col-borrower { width: 24%; }
@@ -357,9 +378,9 @@
 
     .badge {
       display: inline-block;
-      padding: 2px 8px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 600;
       max-width: 100%;
     }
@@ -386,9 +407,44 @@
       font-size: 0.92rem;
     }
 
-    @media (max-width: 820px) {
+    /* ปรับฟอร์มสำหรับหน้าจอแท็บเล็ตแนวตั้ง / Split View กว้างปานกลาง */
+    @media (max-width: 860px) {
+      .borrow-form {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .borrow-form .submit-wrap {
+        grid-column: 1 / -1;
+        padding-top: 2px;
+      }
+
+      .search-form {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* เมื่อหน้าจอแคบกว่า 700px (เช่น iPad Split View แคบ หรือมือถือ) เปลี่ยนตารางเป็นการ์ด */
+    @media (max-width: 700px) {
       body {
         padding: 12px;
+      }
+
+      .header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .toolbar {
+        justify-content: space-between;
+      }
+
+      .tab-nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .tab-btn {
+        width: 100%;
       }
 
       .borrow-form,
@@ -398,20 +454,119 @@
       }
 
       .submit-wrap {
+        padding-top: 4px;
+      }
+
+      .submit-wrap .btn,
+      #clearSearchBtn {
+        flex: 1 1 auto;
+      }
+
+      /* ยกเลิกกรอบตารางรวม แล้วแสดงแต่ละแถวเป็นการ์ดแยกอิสระ */
+      .table-card {
+        background-color: transparent;
+        border: none;
+        box-shadow: none;
+        overflow: visible;
+      }
+
+      table, thead, tbody, th, td, tr {
+        display: block;
+        width: 100%;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tbody {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      tbody tr {
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 12px 14px;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      }
+
+      tbody tr:hover {
+        background-color: var(--surface);
+      }
+
+      /* รีเซ็ตความกว้างคอลัมน์เดิม */
+      .col-id, .col-item, .col-borrower, .col-status, .col-created, .col-actions,
+      .s-col-id, .s-col-item, .s-col-borrower, .s-col-status, .s-col-created {
+        width: 100%;
+      }
+
+      tbody td {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border);
+        text-align: right;
+        font-size: 0.9rem;
+      }
+
+      tbody td:first-child {
         padding-top: 2px;
       }
 
-      th, td {
-        padding: 9px 6px;
-        font-size: 0.8rem;
+      tbody td:last-child {
+        border-bottom: none;
+        padding-bottom: 2px;
       }
 
-      .col-id { width: 8%; }
-      .col-item { width: 19%; }
-      .col-borrower { width: 17%; }
-      .col-status { width: 14%; }
-      .col-created { width: 18%; }
-      .col-actions { width: 24%; }
+      /* แสดงชื่อหัวข้อคอลัมน์ด้านซ้ายของการ์ด */
+      tbody td::before {
+        content: attr(data-label);
+        font-weight: 700;
+        font-size: 0.82rem;
+        color: var(--muted);
+        text-align: left;
+        flex: 0 0 38%;
+      }
+
+      /* แถวว่าง (Empty / Loading) ให้แสดงตรงกลางการ์ดปกติ */
+      tbody td.empty-row {
+        display: block;
+        text-align: center;
+        padding: 24px 12px;
+      }
+
+      tbody td.empty-row::before {
+        display: none;
+      }
+
+      /* จัดปุ่มจัดการในการ์ดให้กดง่ายเต็มความกว้าง */
+      tbody td.col-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding-top: 10px;
+      }
+
+      tbody td.col-actions::before {
+        flex: none;
+      }
+
+      .action-group {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        width: 100%;
+      }
+
+      .action-group .btn {
+        width: 100%;
+        padding: 8px 6px;
+      }
     }
   </style>
 </head>
@@ -425,7 +580,7 @@
       </div>
     </div>
 
-    <!-- [ADDED] แถบเมนูแท็บ -->
+    <!-- แถบเมนูแท็บ -->
     <div class="tab-nav" role="tablist">
       <button id="tabBtnList" class="tab-btn active" type="button" role="tab" aria-selected="true">รายการการยืม</button>
       <button id="tabBtnSearch" class="tab-btn" type="button" role="tab" aria-selected="false">ค้นหารายการ</button>
@@ -439,7 +594,7 @@
       <div id="errorDetail" class="error-detail"></div>
     </div>
 
-    <!-- [ADDED] แท็บที่ 1: รายการการยืมเดิม -->
+    <!-- แท็บที่ 1: รายการการยืมเดิม -->
     <div id="tabListPanel" class="tab-panel active">
       <div class="form-card">
         <form id="borrowForm" class="borrow-form" novalidate>
@@ -483,7 +638,7 @@
       </div>
     </div>
 
-    <!-- [ADDED] แท็บที่ 2: เมนูค้นหา (กรองที่ฐานข้อมูลด้วย ilike และ created_at) -->
+    <!-- แท็บที่ 2: เมนูค้นหา (กรองที่ฐานข้อมูลด้วย ilike และ created_at) -->
     <div id="tabSearchPanel" class="tab-panel">
       <div class="form-card">
         <form id="searchForm" class="search-form" onsubmit="return false;">
@@ -494,683 +649,4 @@
 
           <div class="field-group">
             <label for="searchBorrowerInput">ผู้ยืม (borrower)</label>
-            <input id="searchBorrowerInput" type="text" class="field-input" placeholder="พิมพ์คำค้นหาชื่อผู้ยืม..." />
-          </div>
-
-          <div class="field-group">
-            <label for="searchStatusInput">สถานะ (status)</label>
-            <input id="searchStatusInput" type="text" class="field-input" placeholder="เช่น ยืมอยู่, คืนแล้ว" />
-          </div>
-
-          <div class="field-group">
-            <label for="searchDateFromInput">ตั้งแต่วันที่ (created_at)</label>
-            <input id="searchDateFromInput" type="date" class="field-input" />
-          </div>
-
-          <div class="field-group">
-            <label for="searchDateToInput">ถึงวันที่ (created_at)</label>
-            <input id="searchDateToInput" type="date" class="field-input" />
-          </div>
-
-          <div class="field-group">
-            <button id="clearSearchBtn" class="btn btn-secondary" type="button">ล้างเงื่อนไขค้นหา</button>
-          </div>
-        </form>
-      </div>
-
-      <div class="search-meta-bar">
-        <span id="searchCountText" class="search-count">พบทั้งหมด 0 รายการ</span>
-        <span id="searchStatusHint" class="status-text">ช่องที่เว้นว่างจะข้ามเงื่อนไข · ค้นหาอัตโนมัติหลังหยุดพิมพ์ 0.3 วินาที</span>
-      </div>
-
-      <div class="table-card">
-        <table>
-          <thead>
-            <tr>
-              <th class="s-col-id">id</th>
-              <th class="s-col-item">item</th>
-              <th class="s-col-borrower">borrower</th>
-              <th class="s-col-status">status</th>
-              <th class="s-col-created">created_at</th>
-            </tr>
-          </thead>
-          <tbody id="searchBody">
-            <tr>
-              <td colspan="5" class="empty-row">กรอกเงื่อนไขเพื่อค้นหาข้อมูล</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const RAW_ENDPOINT_BASE = "https://vqwshkibwxictghqhvbe.supabase.co/rest/v1/".trim().replace(/\/+$/, "");
-    const REST_BASE = RAW_ENDPOINT_BASE.endsWith("/rest/v1")
-      ? RAW_ENDPOINT_BASE
-      : `${RAW_ENDPOINT_BASE}/rest/v1`;
-    const SUPABASE_PUBLIC_KEY = "sb_publishable_Chs0WfBY857ncqVfVJN9aQ_CtlfRISm".trim();
-
-    const EDIT_BUTTON_LABEL = "แก้ไข";
-    const STATUS_BUTTON_LABEL = "คืนแล้ว";
-    const DELETE_BUTTON_LABEL = "ลบ";
-    const STATUS_COLUMN = "status";
-    const NEW_STATUS_VALUE = "คืนแล้ว";
-
-    const refreshBtn = document.getElementById("refreshBtn");
-    const statusText = document.getElementById("statusText");
-    const borrowBody = document.getElementById("borrowBody");
-    const errorPanel = document.getElementById("errorPanel");
-    const errorTitle = document.getElementById("errorTitle");
-    const errorDetail = document.getElementById("errorDetail");
-    const errorCloseBtn = document.getElementById("errorCloseBtn");
-
-    const borrowForm = document.getElementById("borrowForm");
-    const itemInput = document.getElementById("itemInput");
-    const borrowerInput = document.getElementById("borrowerInput");
-    const itemError = document.getElementById("itemError");
-    const borrowerError = document.getElementById("borrowerError");
-    const submitBtn = document.getElementById("submitBtn");
-    const cancelEditBtn = document.getElementById("cancelEditBtn");
-
-    // [ADDED] อ้างอิงองค์ประกอบแท็บและฟอร์มค้นหา
-    const tabBtnList = document.getElementById("tabBtnList");
-    const tabBtnSearch = document.getElementById("tabBtnSearch");
-    const tabListPanel = document.getElementById("tabListPanel");
-    const tabSearchPanel = document.getElementById("tabSearchPanel");
-
-    const searchItemInput = document.getElementById("searchItemInput");
-    const searchBorrowerInput = document.getElementById("searchBorrowerInput");
-    const searchStatusInput = document.getElementById("searchStatusInput");
-    const searchDateFromInput = document.getElementById("searchDateFromInput");
-    const searchDateToInput = document.getElementById("searchDateToInput");
-    const clearSearchBtn = document.getElementById("clearSearchBtn");
-    const searchCountText = document.getElementById("searchCountText");
-    const searchBody = document.getElementById("searchBody");
-
-    const currentRowsMap = new Map();
-    let editingId = null;
-
-    // [ADDED] ตัวแปรจัดการ Debounce 0.3 วินาที และยกเลิกคำขอเก่า
-    let searchDebounceTimer = null;
-    let searchAbortController = null;
-
-    function showError(title, detail) {
-      errorTitle.textContent = title || "เกิดข้อผิดพลาด";
-      errorDetail.textContent = detail || "";
-      errorPanel.classList.add("visible");
-    }
-
-    function hideError() {
-      errorPanel.classList.remove("visible");
-      errorTitle.textContent = "";
-      errorDetail.textContent = "";
-    }
-
-    function escapeHtml(value) {
-      if (value === null || value === undefined) return "";
-      return String(value)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
-    function formatDate(value) {
-      if (!value) return "-";
-      const date = new Date(value);
-      if (Number.isNaN(date.getTime())) {
-        return String(value);
-      }
-      return date.toLocaleString("th-TH", {
-        year: "numeric",
-        month: "short",
-        day: "numeric",
-        hour: "2-digit",
-        minute: "2-digit"
-      });
-    }
-
-    function renderStatusBadge(status) {
-      if (status === null || status === undefined || String(status).trim() === "") {
-        return '<span class="badge badge-default">-</span>';
-      }
-      const raw = String(status).trim();
-      const lower = raw.toLowerCase();
-      let badgeClass = "badge-default";
-
-      if (["returned", "completed", "approved", "คืนแล้ว", "เสร็จสิ้น"].includes(lower)) {
-        badgeClass = "badge-returned";
-      } else if (["borrowed", "pending", "active", "กำลังยืม", "รออนุมัติ", "ยืมอยู่"].includes(lower)) {
-        badgeClass = "badge-borrowed";
-      }
-
-      return `<span class="badge ${badgeClass}">${escapeHtml(raw)}</span>`;
-    }
-
-    function renderRows(rows) {
-      currentRowsMap.clear();
-
-      if (!Array.isArray(rows) || rows.length === 0) {
-        borrowBody.innerHTML = '<tr><td colspan="6" class="empty-row">ไม่พบข้อมูลในตาราง borrow</td></tr>';
-        return;
-      }
-
-      borrowBody.innerHTML = rows
-        .map((row) => {
-          const rowKey = String(row.id ?? "");
-          currentRowsMap.set(rowKey, row);
-          const encodedId = escapeHtml(rowKey);
-          const isAlreadyTargetStatus = String(row[STATUS_COLUMN] ?? "").trim() === NEW_STATUS_VALUE;
-
-          return `
-            <tr>
-              <td class="col-id">${escapeHtml(row.id ?? "-")}</td>
-              <td class="col-item">${escapeHtml(row.item ?? "-")}</td>
-              <td class="col-borrower">${escapeHtml(row.borrower ?? "-")}</td>
-              <td class="col-status">${renderStatusBadge(row[STATUS_COLUMN])}</td>
-              <td class="col-created">${escapeHtml(formatDate(row.created_at))}</td>
-              <td class="col-actions">
-                <div class="action-group">
-                  <button type="button" class="btn btn-secondary btn-sm" data-action="edit" data-id="${encodedId}">${escapeHtml(EDIT_BUTTON_LABEL)}</button>
-                  <button type="button" class="btn btn-status btn-sm" data-action="status" data-id="${encodedId}" ${isAlreadyTargetStatus ? "disabled" : ""}>${escapeHtml(STATUS_BUTTON_LABEL)}</button>
-                  <button type="button" class="btn btn-danger btn-sm" data-action="delete" data-id="${encodedId}">${escapeHtml(DELETE_BUTTON_LABEL)}</button>
-                </div>
-              </td>
-            </tr>
-          `;
-        })
-        .join("");
-    }
-
-    // [ADDED] แสดงผลลัพธ์การค้นหาในแท็บที่ 2
-    function renderSearchRows(rows) {
-      if (!Array.isArray(rows) || rows.length === 0) {
-        searchCountText.textContent = "พบทั้งหมด 0 รายการ";
-        searchBody.innerHTML = '<tr><td colspan="5" class="empty-row">ไม่พบรายการที่ตรงกับเงื่อนไขการค้นหา</td></tr>';
-        return;
-      }
-
-      searchCountText.textContent = `พบทั้งหมด ${rows.length} รายการ`;
-      searchBody.innerHTML = rows
-        .map((row) => {
-          return `
-            <tr>
-              <td class="s-col-id">${escapeHtml(row.id ?? "-")}</td>
-              <td class="s-col-item">${escapeHtml(row.item ?? "-")}</td>
-              <td class="s-col-borrower">${escapeHtml(row.borrower ?? "-")}</td>
-              <td class="s-col-status">${renderStatusBadge(row[STATUS_COLUMN])}</td>
-              <td class="s-col-created">${escapeHtml(formatDate(row.created_at))}</td>
-            </tr>
-          `;
-        })
-        .join("");
-    }
-
-    // [ADDED] ยิงคำขอค้นหาไปที่ฐานข้อมูลโดยตรง (กรองด้วย ilike และ created_at)
-    async function executeDatabaseSearch() {
-      hideError();
-
-      if (searchAbortController) {
-        searchAbortController.abort();
-      }
-      searchAbortController = new AbortController();
-
-      const params = new URLSearchParams();
-      params.append("select", "id,item,borrower,status,created_at");
-      params.append("order", "created_at.desc");
-
-      const itemVal = searchItemInput.value.trim();
-      const borrowerVal = searchBorrowerInput.value.trim();
-      const statusVal = searchStatusInput.value.trim();
-      const dateFromVal = searchDateFromInput.value;
-      const dateToVal = searchDateToInput.value;
-
-      // ช่องไหนเว้นว่างจะข้ามเงื่อนไขนั้น
-      if (itemVal !== "") {
-        params.append("item", `ilike.*${itemVal}*`);
-      }
-      if (borrowerVal !== "") {
-        params.append("borrower", `ilike.*${borrowerVal}*`);
-      }
-      if (statusVal !== "") {
-        params.append("status", `ilike.*${statusVal}*`);
-      }
-      if (dateFromVal !== "") {
-        const startLocal = new Date(`${dateFromVal}T00:00:00.000`);
-        if (!Number.isNaN(startLocal.getTime())) {
-          params.append("created_at", `gte.${startLocal.toISOString()}`);
-        }
-      }
-      if (dateToVal !== "") {
-        const endLocal = new Date(`${dateToVal}T23:59:59.999`);
-        if (!Number.isNaN(endLocal.getTime())) {
-          params.append("created_at", `lte.${endLocal.toISOString()}`);
-        }
-      }
-
-      searchCountText.textContent = "กำลังค้นหา...";
-      searchBody.innerHTML = '<tr><td colspan="5" class="empty-row">กำลังค้นหาข้อมูลจากฐานข้อมูล...</td></tr>';
-
-      const endpoint = `${REST_BASE}/borrow?${params.toString()}`;
-
-      try {
-        const response = await fetch(endpoint, {
-          method: "GET",
-          signal: searchAbortController.signal,
-          headers: {
-            apikey: SUPABASE_PUBLIC_KEY,
-            Authorization: `Bearer ${SUPABASE_PUBLIC_KEY}`,
-            Accept: "application/json"
-          }
-        });
-
-        const rawText = await response.text();
-        let data = null;
-        try {
-          data = rawText ? JSON.parse(rawText) : null;
-        } catch (_) {
-          data = null;
-        }
-
-        if (!response.ok) {
-          const message =
-            (data && (data.message || data.error || data.hint)) ||
-            rawText ||
-            `HTTP Status ${response.status}`;
-          throw new Error(`HTTP ${response.status} (${response.statusText}): ${message}`);
-        }
-
-        if (!Array.isArray(data)) {
-          throw new Error("รูปแบบข้อมูลที่ได้รับไม่ใช่อาร์เรย์ของรายการ");
-        }
-
-        renderSearchRows(data);
-      } catch (err) {
-        if (err && err.name === "AbortError") {
-          return;
-        }
-        searchCountText.textContent = "ค้นหาไม่สำเร็จ";
-        searchBody.innerHTML = '<tr><td colspan="5" class="empty-row">ไม่สามารถค้นหาข้อมูลได้</td></tr>';
-        showError(
-          "ค้นหาข้อมูลจากตาราง borrow ไม่สำเร็จ",
-          err && err.message ? err.message : String(err)
-        );
-      }
-    }
-
-    // [ADDED] หน่วงเวลา 0.3 วินาทีหลังหยุดพิมพ์ก่อนค้นหา
-    function scheduleDatabaseSearch() {
-      if (searchDebounceTimer) {
-        clearTimeout(searchDebounceTimer);
-      }
-      searchDebounceTimer = setTimeout(() => {
-        executeDatabaseSearch();
-      }, 300);
-    }
-
-    // [ADDED] สลับแท็บเมนู
-    function switchTab(tabName) {
-      hideError();
-      const isSearch = tabName === "search";
-
-      tabBtnList.classList.toggle("active", !isSearch);
-      tabBtnList.setAttribute("aria-selected", String(!isSearch));
-      tabListPanel.classList.toggle("active", !isSearch);
-
-      tabBtnSearch.classList.toggle("active", isSearch);
-      tabBtnSearch.setAttribute("aria-selected", String(isSearch));
-      tabSearchPanel.classList.toggle("active", isSearch);
-
-      if (isSearch) {
-        executeDatabaseSearch();
-      }
-    }
-
-    async function loadBorrowList() {
-      hideError();
-      refreshBtn.disabled = true;
-      statusText.textContent = "กำลังโหลดข้อมูล...";
-      borrowBody.innerHTML = '<tr><td colspan="6" class="empty-row">กำลังโหลดข้อมูล...</td></tr>';
-
-      const endpoint = `${REST_BASE}/borrow?select=id,item,borrower,status,created_at&order=created_at.desc`;
-
-      try {
-        const response = await fetch(endpoint, {
-          method: "GET",
-          headers: {
-            apikey: SUPABASE_PUBLIC_KEY,
-            Authorization: `Bearer ${SUPABASE_PUBLIC_KEY}`,
-            Accept: "application/json"
-          }
-        });
-
-        const rawText = await response.text();
-        let data = null;
-        try {
-          data = rawText ? JSON.parse(rawText) : null;
-        } catch (_) {
-          data = null;
-        }
-
-        if (!response.ok) {
-          const message =
-            (data && (data.message || data.error || data.hint)) ||
-            rawText ||
-            `HTTP Status ${response.status}`;
-          throw new Error(`HTTP ${response.status} (${response.statusText}): ${message}`);
-        }
-
-        if (!Array.isArray(data)) {
-          throw new Error("รูปแบบข้อมูลที่ได้รับไม่ใช่อาร์เรย์ของรายการ");
-        }
-
-        renderRows(data);
-        statusText.textContent = `ทั้งหมด ${data.length} รายการ · อัปเดตล่าสุด ${new Date().toLocaleTimeString("th-TH")}`;
-      } catch (err) {
-        borrowBody.innerHTML = '<tr><td colspan="6" class="empty-row">ไม่สามารถแสดงข้อมูลได้</td></tr>';
-        statusText.textContent = "โหลดข้อมูลไม่สำเร็จ";
-        showError(
-          "ดึงข้อมูลจากตาราง borrow ไม่สำเร็จ",
-          err && err.message ? err.message : String(err)
-        );
-      } finally {
-        refreshBtn.disabled = false;
-      }
-    }
-
-    function cancelEditMode() {
-      editingId = null;
-      borrowForm.reset();
-      itemError.textContent = "";
-      borrowerError.textContent = "";
-      itemInput.classList.remove("invalid");
-      borrowerInput.classList.remove("invalid");
-      submitBtn.textContent = "บันทึก";
-      cancelEditBtn.style.display = "none";
-    }
-
-    function startEditRow(id) {
-      const row = currentRowsMap.get(String(id));
-      if (!row) return;
-
-      hideError();
-      editingId = row.id;
-      itemInput.value = row.item ?? "";
-      borrowerInput.value = row.borrower ?? "";
-      itemError.textContent = "";
-      borrowerError.textContent = "";
-      itemInput.classList.remove("invalid");
-      borrowerInput.classList.remove("invalid");
-      submitBtn.textContent = "อัปเดต";
-      cancelEditBtn.style.display = "inline-block";
-      itemInput.focus();
-      itemInput.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-
-    function validateBorrowForm() {
-      const itemVal = itemInput.value.trim();
-      const borrowerVal = borrowerInput.value.trim();
-      let valid = true;
-
-      if (!itemVal) {
-        itemError.textContent = "กรุณากรอกของที่ยืม";
-        itemInput.classList.add("invalid");
-        valid = false;
-      } else {
-        itemError.textContent = "";
-        itemInput.classList.remove("invalid");
-      }
-
-      if (!borrowerVal) {
-        borrowerError.textContent = "กรุณากรอกชื่อผู้ยืม";
-        borrowerInput.classList.add("invalid");
-        valid = false;
-      } else {
-        borrowerError.textContent = "";
-        borrowerInput.classList.remove("invalid");
-      }
-
-      return { valid, itemVal, borrowerVal };
-    }
-
-    async function handleCreateBorrow(event) {
-      event.preventDefault();
-      hideError();
-
-      const { valid, itemVal, borrowerVal } = validateBorrowForm();
-      if (!valid) {
-        return;
-      }
-
-      const isEditing = editingId !== null && editingId !== undefined;
-      submitBtn.disabled = true;
-      cancelEditBtn.disabled = true;
-      const prevBtnText = submitBtn.textContent;
-      submitBtn.textContent = "กำลังบันทึก...";
-
-      const endpoint = isEditing
-        ? `${REST_BASE}/borrow?id=eq.${encodeURIComponent(editingId)}`
-        : `${REST_BASE}/borrow`;
-
-      try {
-        const response = await fetch(endpoint, {
-          method: isEditing ? "PATCH" : "POST",
-          headers: {
-            apikey: SUPABASE_PUBLIC_KEY,
-            Authorization: `Bearer ${SUPABASE_PUBLIC_KEY}`,
-            "Content-Type": "application/json",
-            Accept: "application/json",
-            Prefer: "return=representation"
-          },
-          body: JSON.stringify(
-            isEditing
-              ? {
-                  item: itemVal,
-                  borrower: borrowerVal
-                }
-              : {
-                  item: itemVal,
-                  borrower: borrowerVal,
-                  status: "ยืมอยู่"
-                }
-          )
-        });
-
-        const rawText = await response.text();
-        let data = null;
-        try {
-          data = rawText ? JSON.parse(rawText) : null;
-        } catch (_) {
-          data = null;
-        }
-
-        if (!response.ok) {
-          const message =
-            (data && (data.message || data.error || data.hint)) ||
-            rawText ||
-            `HTTP Status ${response.status}`;
-          throw new Error(`HTTP ${response.status} (${response.statusText}): ${message}`);
-        }
-
-        cancelEditMode();
-        await loadBorrowList();
-      } catch (err) {
-        showError(
-          isEditing
-            ? "อัปเดตข้อมูลในตาราง borrow ไม่สำเร็จ"
-            : "บันทึกข้อมูลลงตาราง borrow ไม่สำเร็จ",
-          err && err.message ? err.message : String(err)
-        );
-      } finally {
-        submitBtn.disabled = false;
-        cancelEditBtn.disabled = false;
-        submitBtn.textContent = editingId !== null ? "อัปเดต" : (prevBtnText === "กำลังบันทึก..." ? "บันทึก" : prevBtnText);
-      }
-    }
-
-    async function handleChangeStatus(id) {
-      const row = currentRowsMap.get(String(id));
-      if (!row) return;
-
-      hideError();
-      const endpoint = `${REST_BASE}/borrow?id=eq.${encodeURIComponent(row.id)}`;
-
-      try {
-        const response = await fetch(endpoint, {
-          method: "PATCH",
-          headers: {
-            apikey: SUPABASE_PUBLIC_KEY,
-            Authorization: `Bearer ${SUPABASE_PUBLIC_KEY}`,
-            "Content-Type": "application/json",
-            Accept: "application/json",
-            Prefer: "return=representation"
-          },
-          body: JSON.stringify({
-            [STATUS_COLUMN]: NEW_STATUS_VALUE
-          })
-        });
-
-        const rawText = await response.text();
-        let data = null;
-        try {
-          data = rawText ? JSON.parse(rawText) : null;
-        } catch (_) {
-          data = null;
-        }
-
-        if (!response.ok) {
-          const message =
-            (data && (data.message || data.error || data.hint)) ||
-            rawText ||
-            `HTTP Status ${response.status}`;
-          throw new Error(`HTTP ${response.status} (${response.statusText}): ${message}`);
-        }
-
-        await loadBorrowList();
-      } catch (err) {
-        showError(
-          `เปลี่ยนคอลัมน์ ${STATUS_COLUMN} เป็น "${NEW_STATUS_VALUE}" ไม่สำเร็จ`,
-          err && err.message ? err.message : String(err)
-        );
-      }
-    }
-
-    async function handleDeleteRow(id) {
-      const row = currentRowsMap.get(String(id));
-      if (!row) return;
-
-      const label = row.item ? `"${row.item}" (ID: ${row.id})` : `ID: ${row.id}`;
-      const confirmed = window.confirm(`ยืนยันการลบรายการ ${label} ใช่หรือไม่?`);
-      if (!confirmed) {
-        return;
-      }
-
-      hideError();
-      const endpoint = `${REST_BASE}/borrow?id=eq.${encodeURIComponent(row.id)}`;
-
-      try {
-        const response = await fetch(endpoint, {
-          method: "DELETE",
-          headers: {
-            apikey: SUPABASE_PUBLIC_KEY,
-            Authorization: `Bearer ${SUPABASE_PUBLIC_KEY}`,
-            Accept: "application/json"
-          }
-        });
-
-        const rawText = await response.text();
-        let data = null;
-        try {
-          data = rawText ? JSON.parse(rawText) : null;
-        } catch (_) {
-          data = null;
-        }
-
-        if (!response.ok) {
-          const message =
-            (data && (data.message || data.error || data.hint)) ||
-            rawText ||
-            `HTTP Status ${response.status}`;
-          throw new Error(`HTTP ${response.status} (${response.statusText}): ${message}`);
-        }
-
-        if (String(editingId) === String(row.id)) {
-          cancelEditMode();
-        }
-
-        await loadBorrowList();
-      } catch (err) {
-        showError(
-          "ลบข้อมูลจากตาราง borrow ไม่สำเร็จ",
-          err && err.message ? err.message : String(err)
-        );
-      }
-    }
-
-    borrowBody.addEventListener("click", (event) => {
-      const btn = event.target.closest("button[data-action]");
-      if (!btn) return;
-
-      const action = btn.getAttribute("data-action");
-      const id = btn.getAttribute("data-id");
-      if (!id) return;
-
-      if (action === "edit") {
-        startEditRow(id);
-      } else if (action === "status") {
-        handleChangeStatus(id);
-      } else if (action === "delete") {
-        handleDeleteRow(id);
-      }
-    });
-
-    cancelEditBtn.addEventListener("click", cancelEditMode);
-
-    itemInput.addEventListener("input", () => {
-      if (itemInput.value.trim()) {
-        itemError.textContent = "";
-        itemInput.classList.remove("invalid");
-      }
-    });
-
-    borrowerInput.addEventListener("input", () => {
-      if (borrowerInput.value.trim()) {
-        borrowerError.textContent = "";
-        borrowerInput.classList.remove("invalid");
-      }
-    });
-
-    // [ADDED] ผูก Event สำหรับสลับแท็บและช่องค้นหา (Debounce 0.3 วินาที)
-    tabBtnList.addEventListener("click", () => switchTab("list"));
-    tabBtnSearch.addEventListener("click", () => switchTab("search"));
-
-    searchItemInput.addEventListener("input", scheduleDatabaseSearch);
-    searchBorrowerInput.addEventListener("input", scheduleDatabaseSearch);
-    searchStatusInput.addEventListener("input", scheduleDatabaseSearch);
-    searchDateFromInput.addEventListener("change", scheduleDatabaseSearch);
-    searchDateToInput.addEventListener("change", scheduleDatabaseSearch);
-
-    clearSearchBtn.addEventListener("click", () => {
-      searchItemInput.value = "";
-      searchBorrowerInput.value = "";
-      searchStatusInput.value = "";
-      searchDateFromInput.value = "";
-      searchDateToInput.value = "";
-      executeDatabaseSearch();
-    });
-
-    borrowForm.addEventListener("submit", handleCreateBorrow);
-    errorCloseBtn.addEventListener("click", hideError);
-    refreshBtn.addEventListener("click", () => {
-      if (tabSearchPanel.classList.contains("active")) {
-        executeDatabaseSearch();
-      } else {
-        loadBorrowList();
-      }
-    });
-    document.addEventListener("DOMContentLoaded", loadBorrowList);
-  </script>
-</body>
-</html>
+            <input
