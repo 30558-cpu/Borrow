@@ -201,4 +201,423 @@
     }
 
     table {
-      width
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+      font-size: 0.86rem;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    th {
+      background-color: #f8fafc;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background-color: #f8fafc;
+    }
+
+    .col-id { width: 9%; }
+    .col-item { width: 25%; }
+    .col-borrower { width: 22%; }
+    .col-status { width: 16%; }
+    .col-created { width: 28%; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      max-width: 100%;
+    }
+
+    .badge-returned, .badge-completed, .badge-approved {
+      background-color: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .badge-borrowed, .badge-pending, .badge-active {
+      background-color: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .badge-default {
+      background-color: #e2e8f0;
+      color: #334155;
+    }
+
+    .empty-row {
+      text-align: center;
+      color: var(--muted);
+      padding: 28px 12px;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 820px) {
+      body {
+        padding: 12px;
+      }
+
+      /* [ADDED] จัดฟอร์มให้อยู่ในกรอบ iPad ไม่ล้นแนวนอน */
+      .borrow-form {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .submit-wrap {
+        padding-top: 2px;
+      }
+
+      th, td {
+        padding: 9px 6px;
+        font-size: 0.8rem;
+      }
+
+      .col-id { width: 10%; }
+      .col-item { width: 24%; }
+      .col-borrower { width: 22%; }
+      .col-status { width: 16%; }
+      .col-created { width: 28%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>รายการการยืม (borrow)</h1>
+      <div class="toolbar">
+        <span id="statusText" class="status-text">กำลังเตรียมโหลดข้อมูล...</span>
+        <button id="refreshBtn" class="btn" type="button">รีเฟรชข้อมูล</button>
+      </div>
+    </div>
+
+    <!-- [ADDED] ฟอร์มเพิ่มรายการใหม่ในตาราง borrow -->
+    <div class="form-card">
+      <form id="borrowForm" class="borrow-form" novalidate>
+        <div class="field-group">
+          <label for="itemInput">ของที่ยืม (item)</label>
+          <input id="itemInput" name="item" type="text" class="field-input" placeholder="เช่น โน้ตบุ๊ก, โปรเจกเตอร์" />
+          <div id="itemError" class="field-error" aria-live="polite"></div>
+        </div>
+
+        <div class="field-group">
+          <label for="borrowerInput">ผู้ยืม (borrower)</label>
+          <input id="borrowerInput" name="borrower" type="text" class="field-input" placeholder="เช่น สมชาย ใจดี" />
+          <div id="borrowerError" class="field-error" aria-live="polite"></div>
+        </div>
+
+        <div class="submit-wrap">
+          <button id="submitBtn" class="btn" type="submit">บันทึก</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="errorPanel" class="error-panel" role="alert" aria-live="assertive">
+      <div class="error-header">
+        <span id="errorTitle">เกิดข้อผิดพลาดในการโหลดข้อมูล</span>
+        <button id="errorCloseBtn" class="error-close" type="button">ปิด</button>
+      </div>
+      <div id="errorDetail" class="error-detail"></div>
+    </div>
+
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th class="col-id">id</th>
+            <th class="col-item">item</th>
+            <th class="col-borrower">borrower</th>
+            <th class="col-status">status</th>
+            <th class="col-created">created_at</th>
+          </tr>
+        </thead>
+        <tbody id="borrowBody">
+          <tr>
+            <td colspan="5" class="empty-row">กำลังโหลดข้อมูล...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const RAW_ENDPOINT_BASE = "https://vqwshkibwxictghqhvbe.supabase.co/rest/v1/".trim().replace(/\/+$/, "");
+    const REST_BASE = RAW_ENDPOINT_BASE.endsWith("/rest/v1")
+      ? RAW_ENDPOINT_BASE
+      : `${RAW_ENDPOINT_BASE}/rest/v1`;
+    const SUPABASE_PUBLIC_KEY = "sb_publishable_Chs0WfBY857ncqVfVJN9aQ_CtlfRISm".trim();
+
+    const refreshBtn = document.getElementById("refreshBtn");
+    const statusText = document.getElementById("statusText");
+    const borrowBody = document.getElementById("borrowBody");
+    const errorPanel = document.getElementById("errorPanel");
+    const errorTitle = document.getElementById("errorTitle");
+    const errorDetail = document.getElementById("errorDetail");
+    const errorCloseBtn = document.getElementById("errorCloseBtn");
+
+    // [ADDED] อ้างอิงองค์ประกอบของฟอร์มและข้อความเตือนใต้ช่อง
+    const borrowForm = document.getElementById("borrowForm");
+    const itemInput = document.getElementById("itemInput");
+    const borrowerInput = document.getElementById("borrowerInput");
+    const itemError = document.getElementById("itemError");
+    const borrowerError = document.getElementById("borrowerError");
+    const submitBtn = document.getElementById("submitBtn");
+
+    function showError(title, detail) {
+      errorTitle.textContent = title || "เกิดข้อผิดพลาด";
+      errorDetail.textContent = detail || "";
+      errorPanel.classList.add("visible");
+    }
+
+    function hideError() {
+      errorPanel.classList.remove("visible");
+      errorTitle.textContent = "";
+      errorDetail.textContent = "";
+    }
+
+    function escapeHtml(value) {
+      if (value === null || value === undefined) return "";
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatDate(value) {
+      if (!value) return "-";
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) {
+        return String(value);
+      }
+      return date.toLocaleString("th-TH", {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function renderStatusBadge(status) {
+      if (status === null || status === undefined || String(status).trim() === "") {
+        return '<span class="badge badge-default">-</span>';
+      }
+      const raw = String(status).trim();
+      const lower = raw.toLowerCase();
+      let badgeClass = "badge-default";
+
+      if (["returned", "completed", "approved", "คืนแล้ว", "เสร็จสิ้น"].includes(lower)) {
+        badgeClass = "badge-returned";
+      } else if (["borrowed", "pending", "active", "กำลังยืม", "รออนุมัติ", "ยืมอยู่"].includes(lower)) {
+        badgeClass = "badge-borrowed";
+      }
+
+      return `<span class="badge ${badgeClass}">${escapeHtml(raw)}</span>`;
+    }
+
+    function renderRows(rows) {
+      if (!Array.isArray(rows) || rows.length === 0) {
+        borrowBody.innerHTML = '<tr><td colspan="5" class="empty-row">ไม่พบข้อมูลในตาราง borrow</td></tr>';
+        return;
+      }
+
+      borrowBody.innerHTML = rows
+        .map((row) => {
+          return `
+            <tr>
+              <td class="col-id">${escapeHtml(row.id ?? "-")}</td>
+              <td class="col-item">${escapeHtml(row.item ?? "-")}</td>
+              <td class="col-borrower">${escapeHtml(row.borrower ?? "-")}</td>
+              <td class="col-status">${renderStatusBadge(row.status)}</td>
+              <td class="col-created">${escapeHtml(formatDate(row.created_at))}</td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    async function loadBorrowList() {
+      hideError();
+      refreshBtn.disabled = true;
+      statusText.textContent = "กำลังโหลดข้อมูล...";
+      borrowBody.innerHTML = '<tr><td colspan="5" class="empty-row">กำลังโหลดข้อมูล...</td></tr>';
+
+      const endpoint = `${REST_BASE}/borrow?select=id,item,borrower,status,created_at&order=created_at.desc`;
+
+      try {
+        const response = await fetch(endpoint, {
+          method: "GET",
+          headers: {
+            apikey: SUPABASE_PUBLIC_KEY,
+            Authorization: `Bearer ${SUPABASE_PUBLIC_KEY}`,
+            Accept: "application/json"
+          }
+        });
+
+        const rawText = await response.text();
+        let data = null;
+        try {
+          data = rawText ? JSON.parse(rawText) : null;
+        } catch (_) {
+          data = null;
+        }
+
+        if (!response.ok) {
+          const message =
+            (data && (data.message || data.error || data.hint)) ||
+            rawText ||
+            `HTTP Status ${response.status}`;
+          throw new Error(`HTTP ${response.status} (${response.statusText}): ${message}`);
+        }
+
+        if (!Array.isArray(data)) {
+          throw new Error("รูปแบบข้อมูลที่ได้รับไม่ใช่อาร์เรย์ของรายการ");
+        }
+
+        renderRows(data);
+        statusText.textContent = `ทั้งหมด ${data.length} รายการ · อัปเดตล่าสุด ${new Date().toLocaleTimeString("th-TH")}`;
+      } catch (err) {
+        borrowBody.innerHTML = '<tr><td colspan="5" class="empty-row">ไม่สามารถแสดงข้อมูลได้</td></tr>';
+        statusText.textContent = "โหลดข้อมูลไม่สำเร็จ";
+        showError(
+          "ดึงข้อมูลจากตาราง borrow ไม่สำเร็จ",
+          err && err.message ? err.message : String(err)
+        );
+      } finally {
+        refreshBtn.disabled = false;
+      }
+    }
+
+    // [ADDED] ฟังก์ชันตรวจสอบความถูกต้องและบันทึกแถวใหม่ลงตาราง borrow
+    function validateBorrowForm() {
+      const itemVal = itemInput.value.trim();
+      const borrowerVal = borrowerInput.value.trim();
+      let valid = true;
+
+      if (!itemVal) {
+        itemError.textContent = "กรุณากรอกของที่ยืม";
+        itemInput.classList.add("invalid");
+        valid = false;
+      } else {
+        itemError.textContent = "";
+        itemInput.classList.remove("invalid");
+      }
+
+      if (!borrowerVal) {
+        borrowerError.textContent = "กรุณากรอกชื่อผู้ยืม";
+        borrowerInput.classList.add("invalid");
+        valid = false;
+      } else {
+        borrowerError.textContent = "";
+        borrowerInput.classList.remove("invalid");
+      }
+
+      return { valid, itemVal, borrowerVal };
+    }
+
+    async function handleCreateBorrow(event) {
+      event.preventDefault();
+      hideError();
+
+      const { valid, itemVal, borrowerVal } = validateBorrowForm();
+      if (!valid) {
+        return;
+      }
+
+      submitBtn.disabled = true;
+      const prevBtnText = submitBtn.textContent;
+      submitBtn.textContent = "กำลังบันทึก...";
+
+      const endpoint = `${REST_BASE}/borrow`;
+
+      try {
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            apikey: SUPABASE_PUBLIC_KEY,
+            Authorization: `Bearer ${SUPABASE_PUBLIC_KEY}`,
+            "Content-Type": "application/json",
+            Accept: "application/json",
+            Prefer: "return=representation"
+          },
+          body: JSON.stringify({
+            item: itemVal,
+            borrower: borrowerVal,
+            status: "ยืมอยู่"
+          })
+        });
+
+        const rawText = await response.text();
+        let data = null;
+        try {
+          data = rawText ? JSON.parse(rawText) : null;
+        } catch (_) {
+          data = null;
+        }
+
+        if (!response.ok) {
+          const message =
+            (data && (data.message || data.error || data.hint)) ||
+            rawText ||
+            `HTTP Status ${response.status}`;
+          throw new Error(`HTTP ${response.status} (${response.statusText}): ${message}`);
+        }
+
+        borrowForm.reset();
+        itemError.textContent = "";
+        borrowerError.textContent = "";
+        itemInput.classList.remove("invalid");
+        borrowerInput.classList.remove("invalid");
+
+        await loadBorrowList();
+      } catch (err) {
+        showError(
+          "บันทึกข้อมูลลงตาราง borrow ไม่สำเร็จ",
+          err && err.message ? err.message : String(err)
+        );
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = prevBtnText;
+      }
+    }
+
+    itemInput.addEventListener("input", () => {
+      if (itemInput.value.trim()) {
+        itemError.textContent = "";
+        itemInput.classList.remove("invalid");
+      }
+    });
+
+    borrowerInput.addEventListener("input", () => {
+      if (borrowerInput.value.trim()) {
+        borrowerError.textContent = "";
+        borrowerInput.classList.remove("invalid");
+      }
+    });
+
+    borrowForm.addEventListener("submit", handleCreateBorrow);
+    errorCloseBtn.addEventListener("click", hideError);
+    refreshBtn.addEventListener("click", loadBorrowList);
+    document.addEventListener("DOMContentLoaded", loadBorrowList);
+  </script>
+</body>
+</html>
